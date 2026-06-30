@@ -1,0 +1,13 @@
+.gipity/
+.gipity.json
+tmp/
+.tmp/
+*_tmp/
+.gipityscratch/
+node_modules/
+media/frames/
+media/gen_frames.sh
+docs/
+gipity.yaml
+src/js/config.js
+src/js/settings.js

@@ -1,0 +1,40 @@
+{
+  "name": "slarrow",
+  "version": "0.1.0",
+  "description": "An overlay arrow that slithers across the page like a snake — morphing between bezier shapes with car-like (Dubins) steering and configurable detours.",
+  "type": "module",
+  "main": "src/js/slarrow.js",
+  "module": "src/js/slarrow.js",
+  "exports": {
+    ".": "./src/js/slarrow.js"
+  },
+  "files": [
+    "src/js/slarrow.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "author": "Steve Iverson",
+  "homepage": "https://github.com/siverson914/slarrow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siverson914/slarrow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/siverson914/slarrow/issues"
+  },
+  "keywords": [
+    "arrow",
+    "svg",
+    "animation",
+    "overlay",
+    "bezier",
+    "dubins",
+    "pointer",
+    "onboarding",
+    "guide",
+    "tooltip",
+    "snake"
+  ],
+  "license": "MIT"
+}

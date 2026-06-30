@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="Slarrow — an arrow that slithers across the page">
+  <meta property="og:type" content="website">
+  <title>Slarrow</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./images/favicon-192.png">
+  <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/dark.css">
+  <link rel="stylesheet" href="./css/gipity-theme.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <!-- Import map - add npm packages here (no install needed), e.g.
+       "lodash-es": "https://esm.sh/lodash-es@4.17.21" → import { debounce } from 'lodash-es';
+       Need multi-language? Run `gipity add i18n` (see the i18n skill). -->
+  <script type="importmap">
+  {
+    "imports": {}
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Slarrow"
+}
+  </script>
+  <script defer crossorigin="anonymous" src="https://media.gipity.ai/client/v1/gipity.js" data-app="p_pr89bvp3"></script>
+</head>
+<body>
+  <main>
+    <h1>🐍 Slarrow</h1>
+    <p class="lede">An overlay arrow that crawls across the page like a snake — morphing
+      smoothly from one bezier shape to another, and taking as many crazy detours as you like
+      on the way. Drop <code>slarrow.js</code> onto any page.</p>
+
+    <div class="layout">
+    <div class="panel">
+      <p><strong>Click anywhere</strong> on the page to send the arrow there.</p>
+      <div class="controls">
+        <span class="lbl">Detours</span>
+        <input id="detours" type="range" min="0" max="10" step="1" value="3">
+        <span id="detoursVal" class="val">3</span>
+
+        <span class="lbl">Speed</span>
+        <input id="speed" type="range" min="300" max="5000" step="100" value="2600">
+        <span id="speedVal" class="val">2600ms</span>
+
+        <span class="lbl">Turn radius</span>
+        <input id="smooth" type="range" min="5" max="500" step="5" value="120">
+        <span id="smoothVal" class="val">120px</span>
+
+        <span class="lbl">Lock lengths</span>
+        <input id="lockLengths" type="checkbox">
+        <span></span>
+
+        <span class="lbl">Start length</span>
+        <input id="startLength" type="range" min="10" max="5000" step="10" value="80">
+        <span id="startLengthVal" class="val">80px</span>
+
+        <span class="lbl">Mid length</span>
+        <input id="midLength" type="range" min="10" max="5000" step="10" value="500">
+        <span id="midLengthVal" class="val">500px</span>
+
+        <span class="lbl">End length</span>
+        <input id="endLength" type="range" min="10" max="5000" step="10" value="80">
+        <span id="endLengthVal" class="val">80px</span>
+
+        <span class="lbl">Thickness</span>
+        <input id="thick" type="range" min="1" max="44" step="1" value="16">
+        <span id="thickVal" class="val">16px</span>
+
+        <span class="lbl">Head length</span>
+        <input id="headLength" type="range" min="0" max="100" step="1" value="28">
+        <span id="headLengthVal" class="val">28px</span>
+
+        <span class="lbl">Head width</span>
+        <input id="headWidth" type="range" min="0" max="100" step="1" value="30">
+        <span id="headWidthVal" class="val">30px</span>
+
+        <span class="lbl">Open head</span>
+        <input id="openHead" type="checkbox">
+        <span></span>
+
+        <span class="lbl">Tail point</span>
+        <input id="tailPoint" type="range" min="0" max="100" step="1" value="50">
+        <span id="tailPointVal" class="val">50</span>
+
+        <span class="lbl">Curviness</span>
+        <input id="curve" type="range" min="0" max="100" step="5" value="35">
+        <span id="curveVal" class="val">0.35</span>
+
+        <span class="lbl">Color</span>
+        <input id="color" type="color" value="#e1251b">
+        <span></span>
+
+        <span class="lbl">Show targets</span>
+        <input id="showTargets" type="checkbox" checked>
+        <span></span>
+      </div>
+      <div class="buttons">
+        <button id="surprise">🎲 Surprise me</button>
+        <button id="loop">▶ Loop</button>
+      </div>
+    </div>
+
+    <aside class="usage">
+      <h2>How to use it in your own page</h2>
+<pre><code>import { Slarrow } from './slarrow.js';
+
+const arrow = new Slarrow({ color: '#e1251b', width: 16, shadow: true });
+
+// arrowhead: openHead draws two lines (chevron) vs a filled triangle;
+// headLength / headWidth are in px; tail 0=round..1=needle
+arrow.openHead = true; arrow.headLength = 40; arrow.headWidth = 44;
+
+// a "shape" is a cubic bezier: [tail, ctrl1, ctrl2, head]
+arrow.set(Slarrow.arrowAt({ x: 120, y: 120, angle: 0 }));
+
+await arrow.flyTo(
+  Slarrow.arrowAt({ x: 700, y: 400, angle: Math.PI }),
+  {
+    detours: 3,        // 3 random spots first, then arrive
+    duration: 2600,
+    turnRadius: 120,   // px — like a car: it can't turn tighter than this
+  }
+);
+
+// or pass explicit waypoints instead of a detour count:
+arrow.flyTo(endShape, { waypoints: [[300,200],[600,500]] });
+
+// helper to make N random spots on the way:
+Slarrow.randomWaypoints(5, { seed: 42 });</code></pre>
+    </aside>
+    </div>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

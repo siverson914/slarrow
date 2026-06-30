@@ -1,0 +1,223 @@
+/* App-specific styles. The Gipity brand + design tokens come from
+   gipity-theme.css, which loads before this file. Add your own component styles
+   here using those tokens; never hardcode colors, spacing, sizes, or radii.
+   Available tokens (the full set — there is no other type scale to invent):
+     Colors:  --primary --primary-hover --surface --surface-alt --border
+              --text-main --text-bright --text-muted --code
+     Spacing: --space-xs --space-sm --space-md --space-lg --space-xl
+     Type:    --text-xs --text-sm --text-base --text-lg --text-xl  (font-size)
+     Shape:   --radius --shadow
+   Note: --text-main/--text-bright/--text-muted are COLORS; --text-xs…xl are SIZES. */
+
+/* Language picker - rendered by the i18n kit (`gipity add i18n`) once the app
+   has translations. No-op until then; safe to keep. */
+.lang-picker {
+  position: fixed;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 10;
+}
+
+.lang-picker select {
+  margin: 0;
+  padding: 2px var(--space-sm);
+  background: #000;
+  color: #fff;
+  border: 1px solid #888;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  text-align-last: center;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+  transition: border-color 0.2s;
+}
+
+.lang-picker select option {
+  text-align: center;
+}
+
+.lang-picker select:hover,
+.lang-picker select:focus {
+  border-color: #fff;
+}
+
+/* Snake Arrow demo — white background to match the reference logo.
+   (Deliberate override of the dark theme: the user asked for a white page
+   so the red arrow + drop shadow read like the original image.) */
+html { color-scheme: light; } /* light scrollbars + form controls */
+/* Center the demo on tall screens; let it scroll on short ones (the arrow
+   overlay is position:fixed, so it stays put regardless of page scroll). */
+html, body {
+  background: #ffffff;
+  color: #1d1d1f;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+body { margin: 0; padding: 0; box-sizing: border-box; max-width: none; } /* water.css caps body at 800px */
+h1 { color: #1d1d1f; margin-top: 0; }
+
+/* `main` fills at least the viewport and centers its content; when the controls
+   are taller than the viewport it simply grows and the page scrolls. */
+main {
+  max-width: 1160px;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* two columns: controls on the left, usage docs on the right; stacks when narrow */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 20px;
+}
+.layout .panel { flex: 1 1 460px; margin-top: 0; }
+.layout .usage { flex: 1 1 380px; margin-top: 0; }
+
+.lede { color: #555; font-size: 1.02rem; line-height: 1.45; margin: 0.6em 0; }
+.lede code, .usage p code { background: #f0f0f2; color: #c0392b; padding: 1px 6px; border-radius: 5px; }
+
+.panel {
+  background: #f7f7f8;
+  border: 1px solid #e6e6e9;
+  border-radius: 12px;
+  padding: 18px 26px 20px;
+  margin-top: 20px;
+  color: #1d1d1f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.panel strong { color: #1d1d1f; }
+.panel > p:first-child { margin-top: 0; }
+
+/* 3-column grid → labels, equal-length sliders, values all line up */
+.controls {
+  display: grid;
+  grid-template-columns: max-content 1fr 5ch;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+.controls .lbl { font-size: 0.92rem; color: #3a3a3c; white-space: nowrap; }
+.controls input[type="range"] { width: 100%; margin: 0; accent-color: #e1251b; }
+.controls input[type="color"] {
+  width: 46px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: none;
+  justify-self: start;
+  cursor: pointer;
+}
+.controls .val {
+  font-variant-numeric: tabular-nums;
+  color: #e1251b;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.buttons { margin-top: 16px; display: flex; gap: 10px; }
+.buttons button {
+  margin: 0;
+  background: #e1251b;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.buttons button:hover { background: #c01f15; }
+.buttons button.active { background: #1d1d1f; }
+.buttons button.active:hover { background: #000; }
+
+.usage { margin-top: 18px; background: transparent; border: 0; padding: 0; }
+.usage h2 {
+  color: #1d1d1f;
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+}
+.usage pre {
+  background: #1d1d1f;
+  color: #e8e8e8;
+  padding: 16px 18px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  margin: 0;
+}
+.usage pre code { background: none; color: inherit; padding: 0; }
+
+.controls input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  justify-self: start;
+  accent-color: #e1251b;
+  cursor: pointer;
+}
+
+/* target / waypoint markers shown by the "Show targets" toggle */
+.target-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+/* directional arrow markers — each points the way the snake crosses that point */
+.target-layer .marker {
+  position: absolute;
+  line-height: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile portrait — consolidate the UI so the whole demo fits one screen with
+   no scrolling. Drop the long blurb and the usage docs, tighten the control
+   grid, and let the buttons wrap. Tap anywhere open to send the arrow.
+   --------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  main { padding: var(--space-sm); justify-content: flex-start; padding-top: var(--space-md); }
+  h1 { font-size: 1.5rem; }
+  .lede { display: none; }       /* the blurb is desktop-only chrome */
+  .usage { display: none; }      /* docs live in the README on mobile */
+
+  .panel {
+    padding: 14px 16px 16px;
+    margin-top: 14px;
+    border-radius: 10px;
+  }
+  .panel > p:first-child { font-size: 0.9rem; }
+
+  .controls {
+    gap: 9px 12px;
+    margin-top: 10px;
+    grid-template-columns: max-content 1fr 4ch;
+  }
+  .controls .lbl { font-size: 0.82rem; }
+  .controls .val { font-size: 0.82rem; }
+
+  .buttons { margin-top: 14px; flex-wrap: wrap; }
+  .buttons button { flex: 1 1 auto; padding: 11px 14px; font-size: 0.9rem; }
+}
+
+/* Short / landscape phones: also hide the secondary chrome and shrink so the
+   controls never get clipped by the no-scroll lock. */
+@media (max-height: 560px) {
+  .lede, .usage { display: none; }
+  main { justify-content: flex-start; padding-top: var(--space-sm); }
+  .panel { margin-top: 10px; padding: 12px 16px 14px; }
+  .controls { gap: 7px 12px; margin-top: 8px; }
+  .buttons { margin-top: 10px; }
+}
